@@ -48,4 +48,29 @@ namespace git
         }
     }
 
+    domain::RepositoryStatus OutputParser::parseStatus(const std::string& porcelainOutput)
+    {
+        domain::RepositoryStatus status;
+
+        std::istringstream stream(porcelainOutput);
+        std::string line;
+
+        while (std::getline(stream,line))
+        {
+            if(line.size() < 4) continue;
+
+            char indexChar = line[0];       // M A D R U
+            char workTreeChar = line[1];
+
+            std::string path = line.substr(3);  //skip "XY " first 3
+
+            domain::FileChange change;
+            change.path = path;
+            change.type = classify(indexChar,workTreeChar);
+
+            addToBucket(status,change);
+        }
+
+        return status;
+    }
 };
