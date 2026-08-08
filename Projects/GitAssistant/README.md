@@ -1,32 +1,30 @@
-GitAssistant
+# GitAssistant
 
-GitAssistant is a lightweight desktop overlay tool for Linux (with cross-platform support planned) that gives developers a fast, visual way to interact with Git — without leaving their current window or opening a terminal.
+GitAssistant is a lightweight, native C++ tool that wraps Git and gives you a cleaner, more assistive way to work with repositories — without replacing Git itself.
 
-What it does
+## What it does
 
-Instead of switching to a terminal every time you want to check git status, stage files, write a commit message, or push changes, GitAssistant provides a small always-available overlay you can summon over any application. It shows your repository's current state at a glance and lets you perform common Git operations through simple UI actions instead of typed commands.
+Instead of typing raw Git commands into a terminal, GitAssistant runs Git for you under the hood and turns its output into structured, usable information. It's not a reimplementation of Git (it doesn't touch `.git` internals directly) — it drives the real `git` CLI as a subprocess, captures what it prints, and interprets it.
 
-Why
+Concretely, GitAssistant is meant to:
 
-Terminal-based Git is powerful but has friction for everyday operations:
+- Check repository status (modified, staged, untracked, deleted files) without parsing `git status --porcelain` output by eye
+- Run everyday Git operations — status, commit, push, pull, fetch, branch — through a single consistent interface
+- Turn raw Git text output into real data your tools/UI can use directly, rather than scraping text
+- Act as a foundation for a future overlay/UI layer that shows repo state at a glance, and eventually GitHub integration (pull requests, issues) alongside plain Git operations
 
-Constantly switching context between your editor/IDE and a terminal
-Remembering exact flags and syntax for less common commands
-No quick visual summary of what's changed before committing
+## Why it exists
 
-GitAssistant aims to remove that friction for the 80% of Git usage that's routine — status checks, staging, committing, pushing, pulling, branch switching — while staying out of the way for anything more advanced (you can always drop to the real CLI).
+Git's CLI is powerful but its output is plain text meant for humans reading a terminal, not for programs. GitAssistant sits between you (or a UI) and Git, so that:
 
-How it works
+- Git stays the single source of truth — GitAssistant never reimplements Git logic, it only talks to the real `git` binary
+- Output becomes structured data (which files changed, what branch you're on, ahead/behind counts) instead of text you have to re-parse every time
+- The same underlying engine can later power a visual overlay, automation, or scripting — without every consumer needing to know how to run and parse Git itself
 
-Under the hood, GitAssistant doesn't reimplement Git — it wraps the real git CLI, running it as a subprocess and parsing its output. This keeps behavior identical to what you'd get from the terminal, while GitAssistant handles the presentation layer on top.
+## Current status
 
-Current status
+Early stage. The foundational process-execution layer is working: GitAssistant can launch any external program (starting with `git`) as a subprocess on Linux, capture its stdout/stderr, and retrieve its exit code — confirmed by successfully running `git --version` through the full pipeline. Git-specific commands (status, commit, push, etc.) and output parsing are being built next.
 
-Early development. The core process-execution layer (running external commands and capturing their output reliably) is working. Git-specific functionality (status, commit, push, pull, branch operations) is being built next, followed by the overlay UI.
+## Platform
 
-Planned features
-Repository status overview (modified, staged, untracked files)
-One-click stage/unstage and commit
-Push/pull/fetch from the overlay
-Branch switching and creation
-GitHub integration (pull requests, issues) in a later version
+Linux first. Architected so that platform-specific process launching is isolated to its own layer, making Windows/macOS support a future addition rather than a rewrite.
