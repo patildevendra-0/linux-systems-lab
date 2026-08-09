@@ -36,6 +36,16 @@ namespace git
         return result.succeeded();
     }
 
+    bool GitService::stage(const std::vector<std::string> &paths)
+    {
+        return executor_->add(paths).succeeded();
+    }
+
+    bool GitService::unstage(const std::vector<std::string> &paths)
+    {
+        return executor_->reset(paths).succeeded();
+    }
+
     
 
 };
