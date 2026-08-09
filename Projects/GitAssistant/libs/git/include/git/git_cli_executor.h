@@ -20,6 +20,12 @@ namespace git
         process::ProcessResult fetch() override;
         process::ProcessResult branch() override;
 
+        process::ProcessResult add(const std::vector<std::string> &paths) override;
+        process::ProcessResult reset(const std::vector<std::string> &paths) override;
+        process::ProcessResult diff(const std::string &path) override;
+        process::ProcessResult log(int maxCount) override;
+        process::ProcessResult checkout(const std::string &branchName, bool createNew) override;
+
     private:
         process::ProcessResult run(const std::vector<std::string> &args);
         std::shared_ptr<process::ProcessManager> processManager_;

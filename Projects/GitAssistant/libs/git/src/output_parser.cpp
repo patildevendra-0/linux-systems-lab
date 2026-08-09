@@ -73,4 +73,9 @@ namespace git
 
         return status;
     }
+
+    domain::commit OutputParser::parseLog(const std::string& logOutput)
+    {
+        
+    }
 };
